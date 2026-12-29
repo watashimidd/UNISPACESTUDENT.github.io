@@ -39,7 +39,7 @@
 .view-switch button {
   min-height: 38px; padding: 6px 15px; border-radius: var(--radius-pill);
   font-weight: 700; font-size: .86rem; color: var(--text-soft);
-  transition: all .18s ease;
+  transition: color .18s ease, background-color .18s ease;
 }
 .view-switch button:hover { color: var(--primary); }
 .view-switch button.active { background: var(--primary); color: var(--on-primary); }
@@ -100,7 +100,7 @@
 .task-check::before {
   content: ''; position: absolute; inset: 8px; border-radius: 7px;
   border: 2px solid var(--border-strong); background: var(--card);
-  transition: all .18s ease; z-index: -1;
+  transition: border-color .18s ease, background-color .18s ease; z-index: -1;
 }
 .task-check:hover::before { border-color: var(--success); }
 .task-check.done::before { background: var(--success); border-color: var(--success); }
@@ -267,7 +267,7 @@
   min-width: 46px; min-height: 44px; border-radius: 11px;
   border: 1.5px solid var(--border); font-weight: 800; font-size: .85rem;
   color: var(--text); background: var(--bg);
-  transition: all .15s ease;
+  transition: color .15s ease, border-color .15s ease, background-color .15s ease;
 }
 .weekday-picker button:hover { border-color: var(--primary); color: var(--primary); }
 .weekday-picker button.selected { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
