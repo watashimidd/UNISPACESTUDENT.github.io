@@ -4,7 +4,7 @@
  *   - Không mạng: trả bản trong cache; trang lạ → offline.html
  *   - Mọi phản hồi 200 cùng origin đều được lưu lại để lần sau dùng offline
  */
-const VERSION = "2026-12-29.4";
+const VERSION = "2026-12-29.5";
 const CACHE = "uniup-" + VERSION;
 const OFFLINE_URL = "./offline.html";
 const SHELL = [
