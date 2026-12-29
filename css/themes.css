@@ -554,12 +554,12 @@ ul { list-style: none; }
 .switch input { opacity: 0; width: 0; height: 0; }
 .switch .slider {
   position: absolute; inset: 0; border-radius: 99px;
-  background: var(--border-strong); transition: .2s; cursor: pointer;
+  background: var(--border-strong); transition: background-color .2s ease; cursor: pointer;
 }
 .switch .slider::before {
   content: ''; position: absolute; width: 22px; height: 22px;
   border-radius: 50%; background: var(--card); top: 3px; left: 3px;
-  transition: .2s; border: 1px solid var(--border);
+  transition: transform .2s ease, background-color .2s ease, border-color .2s ease; border: 1px solid var(--border);
 }
 .switch input:checked + .slider { background: var(--primary); }
 .switch input:checked + .slider::before {
