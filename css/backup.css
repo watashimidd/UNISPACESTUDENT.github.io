@@ -1,0 +1,228 @@
+/* ==========================================================================
+   UniSpace — SAO LƯU & KHÔI PHỤC (Backup & Restore UI)
+   Dùng lại token màu/khoảng cách của themes.css để giữ đúng ngôn ngữ thiết kế.
+   ========================================================================== */
+/* Thuộc tính [hidden] phải thắng các rule display:flex/grid bên dưới */
+.bk-modal [hidden] { display: none !important; }
+/* ---------- 1. KHUNG MODAL ---------- */
+.bk-modal { max-width: min(880px, 100%); }
+.bk-modal .modal-header { align-items: center; }
+.bk-modal .modal-header h3 { display: flex; align-items: center; gap: 9px; }
+.bk-title-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border-radius: var(--radius-sm);
+  background: var(--primary-soft); color: var(--primary); flex-shrink: 0;
+}
+.bk-title-icon svg { width: 17px; height: 17px; }
+/* ---------- 2. TABS ---------- */
+.bk-tabs {
+  display: flex; gap: 4px; flex-wrap: wrap;
+  padding: 16px 24px 0; border-bottom: 1px solid var(--border);
+}
+.bk-tab {
+  appearance: none; border: 1px solid transparent; border-bottom: none;
+  background: transparent; color: var(--text-soft);
+  font: inherit; font-size: .88rem; font-weight: 700;
+  padding: 9px 14px; border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  cursor: pointer; position: relative; top: 1px;
+}
+.bk-tab:hover { color: var(--text); background: var(--card-hover); }
+.bk-tab.active {
+  color: var(--text); background: var(--card);
+  border-color: var(--border); border-bottom: 1px solid var(--card);
+}
+.bk-tab:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.bk-body { padding-top: 18px; }
+.bk-panel { display: none; }
+.bk-panel.active { display: block; }
+.bk-lead { font-size: .9rem; margin-bottom: 16px; }
+.bk-hint { font-size: .78rem; margin: 4px 0 10px; }
+.bk-subtitle {
+  font-size: .82rem; font-weight: 800; letter-spacing: .3px;
+  text-transform: uppercase; color: var(--text-faint);
+  margin: 20px 0 10px;
+}
+.bk-subtitle:first-child { margin-top: 0; }
+/* ---------- 3. THỐNG KÊ NHANH ---------- */
+.bk-stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  gap: 8px; margin-bottom: 16px;
+}
+.bk-stat {
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--bg); padding: 10px 12px;
+  display: flex; flex-direction: column; gap: 2px; min-width: 0;
+}
+.bk-stat b { font-size: 1.15rem; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.bk-stat span { font-size: .74rem; color: var(--text-soft); }
+.bk-stat-wide { grid-column: span 2; }
+.bk-stat-wide b { font-size: 1rem; }
+/* ---------- 4. NÚT HÀNH ĐỘNG ---------- */
+.bk-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0 4px; }
+.bk-actions.end { justify-content: flex-end; margin-top: 10px; }
+.bk-actions .btn { display: inline-flex; align-items: center; gap: 8px; }
+/* ---------- 5. JSON PREVIEW ---------- */
+.bk-json-wrap { margin-top: 12px; }
+.bk-json {
+  max-height: 240px; overflow: auto; margin: 0;
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md);
+  padding: 12px; font-size: .74rem; line-height: 1.5; color: var(--text-soft);
+  white-space: pre; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+/* ---------- 6. BẢNG & LỊCH SỬ ---------- */
+.bk-history { margin-top: 4px; }
+.bk-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); }
+.bk-table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+.bk-table th, .bk-table td {
+  padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.bk-table th {
+  background: var(--bg); font-size: .72rem; font-weight: 800;
+  letter-spacing: .4px; text-transform: uppercase; color: var(--text-faint);
+}
+.bk-table tbody tr:last-child td { border-bottom: 0; }
+.bk-table td { font-variant-numeric: tabular-nums; }
+.bk-table-preview td:not(.bk-col-name) { text-align: right; }
+.bk-table-preview th:not(:first-child) { text-align: right; }
+.bk-col-name { font-weight: 700; }
+.bk-cell-new { color: var(--success); font-weight: 800; }
+.bk-cell-dup { color: var(--warning); font-weight: 700; }
+.bk-cell-warn { color: var(--danger); font-weight: 700; }
+.bk-cell-muted { color: var(--text-faint); }
+.bk-file-cell { max-width: 240px; overflow: hidden; text-overflow: ellipsis; }
+.bk-empty {
+  font-size: .86rem; color: var(--text-faint);
+  border: 1px dashed var(--border); border-radius: var(--radius-md);
+  padding: 16px; text-align: center;
+}
+/* ---------- 7. VÙNG CHỌN FILE ---------- */
+.bk-drop {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; text-align: center; cursor: pointer;
+  border: 2px dashed var(--border-strong); border-radius: var(--radius-lg);
+  background: var(--bg); padding: 26px 18px;
+  transition: border-color .15s ease, background .15s ease;
+}
+.bk-drop:hover, .bk-drop:focus-visible, .bk-drop.is-over {
+  border-color: var(--primary); background: var(--card-hover); outline: none;
+}
+.bk-drop svg { width: 28px; height: 28px; color: var(--text-soft); }
+.bk-drop strong { font-size: .95rem; }
+.bk-drop span { font-size: .8rem; }
+/* ---------- 8. TRẠNG THÁI FILE ---------- */
+.bk-file-status {
+  margin-top: 14px; padding: 12px 14px;
+  border: 1px solid var(--border); border-left-width: 4px;
+  border-radius: var(--radius-md); background: var(--bg);
+}
+.bk-file-status.is-ok { border-left-color: var(--success); }
+.bk-file-status.is-error { border-left-color: var(--danger); background: var(--danger-soft); }
+.bk-file-status p { font-size: .86rem; margin-top: 6px; }
+.bk-file-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.bk-file-head strong { font-size: .92rem; overflow-wrap: anywhere; }
+.bk-file-meta {
+  display: flex; flex-wrap: wrap; gap: 6px 16px;
+  margin-top: 8px; font-size: .78rem; color: var(--text-soft);
+}
+.bk-warn-list {
+  margin: 10px 0 0; padding-left: 18px;
+  font-size: .78rem; color: var(--warning);
+}
+.bk-warn-list li { margin-bottom: 3px; }
+.bk-warn-line { font-size: .82rem; color: var(--warning); margin-top: 10px; }
+.bk-warn-line.is-danger { color: var(--danger); font-weight: 600; }
+/* ---------- 9. TỔNG QUAN XEM TRƯỚC ---------- */
+.bk-summary {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px; margin-bottom: 14px;
+}
+.bk-chip {
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  padding: 9px 11px; background: var(--card);
+  display: flex; flex-direction: column; gap: 1px;
+}
+.bk-chip b { font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.bk-chip span { font-size: .72rem; color: var(--text-soft); }
+.bk-chip.is-new { border-left: 3px solid var(--success); }
+.bk-chip.is-new b { color: var(--success); }
+.bk-chip.is-dup { border-left: 3px solid var(--warning); }
+.bk-chip.is-dup b { color: var(--warning); }
+.bk-chip.is-warn { border-left: 3px solid var(--danger); }
+.bk-chip.is-warn b { color: var(--danger); }
+.bk-chip.is-muted { border-left: 3px solid var(--border-strong); }
+/* ---------- 10. CHIẾN LƯỢC KHÔI PHỤC ---------- */
+.bk-strategies { display: grid; gap: 8px; }
+.bk-strategy {
+  display: flex; gap: 10px; align-items: flex-start;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--card); padding: 12px 14px; cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+.bk-strategy:hover { border-color: var(--border-strong); background: var(--card-hover); }
+.bk-strategy.active { border-color: var(--primary); background: var(--primary-soft); }
+.bk-strategy input { margin-top: 3px; accent-color: var(--primary); width: 17px; height: 17px; flex-shrink: 0; }
+.bk-strategy-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.bk-strategy-body strong { font-size: .9rem; }
+.bk-strategy-body span { font-size: .78rem; color: var(--text-soft); line-height: 1.45; }
+.bk-strategy-danger.active { border-color: var(--danger); background: var(--danger-soft); }
+.bk-strategy-danger.active .bk-strategy-body strong { color: var(--danger); }
+.bk-field { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+.bk-field label { font-size: .82rem; font-weight: 700; color: var(--text-soft); }
+.bk-field .select { width: 100%; }
+/* ---------- 11. CHỌN TẬP DỮ LIỆU ---------- */
+.bk-collections {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 8px; margin-bottom: 12px;
+}
+.bk-collection {
+  display: flex; align-items: center; gap: 9px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: 9px 11px; background: var(--card); cursor: pointer; font-size: .85rem;
+}
+.bk-collection:hover { background: var(--card-hover); }
+.bk-collection input { width: 16px; height: 16px; accent-color: var(--primary); flex-shrink: 0; }
+.bk-collection span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bk-collection b { font-variant-numeric: tabular-nums; color: var(--text-soft); font-size: .82rem; }
+/* ---------- 12. HÀNG TOGGLE ---------- */
+.bk-toggle-row {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 0; font-size: .84rem; cursor: pointer; line-height: 1.45;
+}
+.bk-toggle-row input { width: 16px; height: 16px; accent-color: var(--primary); margin-top: 2px; flex-shrink: 0; }
+.bk-danger-row { color: var(--danger); font-weight: 600; }
+/* ---------- 13. KẾT QUẢ ---------- */
+.bk-result {
+  margin-top: 14px; padding: 13px 15px;
+  border: 1px solid var(--border); border-left-width: 4px;
+  border-radius: var(--radius-md); background: var(--bg); font-size: .86rem;
+}
+.bk-result strong { display: block; font-size: .92rem; margin-bottom: 4px; }
+.bk-result p { margin-top: 3px; color: var(--text-soft); }
+.bk-result.is-ok { border-left-color: var(--success); }
+.bk-result.is-ok strong { color: var(--success); }
+.bk-result.is-error { border-left-color: var(--danger); background: var(--danger-soft); }
+.bk-result.is-error strong { color: var(--danger); }
+/* ---------- 14. BẢN CHỤP AN TOÀN ---------- */
+.bk-snapshot {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  padding: 11px 14px; background: var(--card); margin-bottom: 8px;
+}
+.bk-snapshot-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.bk-snapshot-main strong { font-size: .88rem; }
+.bk-snapshot-main span { font-size: .76rem; }
+.bk-snapshot-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+/* ---------- 15. NÚT MỞ TRÊN NAVBAR ---------- */
+.icon-btn[data-open-backup] svg { width: 18px; height: 18px; }
+/* ---------- 16. RESPONSIVE ---------- */
+@media (max-width: 640px) {
+  .bk-tabs { padding: 12px 16px 0; }
+  .bk-tab { padding: 8px 10px; font-size: .82rem; }
+  .bk-stats { grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); }
+  .bk-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bk-collections { grid-template-columns: 1fr; }
+  .bk-actions .btn { flex: 1 1 auto; justify-content: center; }
+  .bk-table th, .bk-table td { padding: 8px 9px; font-size: .78rem; }
+  .bk-file-cell { max-width: 130px; }
+}
