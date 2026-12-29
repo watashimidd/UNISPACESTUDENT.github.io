@@ -1,19 +1,3 @@
-/* ==========================================================================
-   UniANI(2) — Chuyển trang TRƯỢT DỌC, tối ưu cho độ mượt
-   --------------------------------------------------------------------------
-   Nguyên tắc hiệu năng (đây là lý do bản trước "lag"):
-   1. KHÔNG dùng scale/zoom khi chuyển trang: phóng to-thu nhỏ một khối chữ
-      lớn buộc trình duyệt vẽ lại toàn bộ chữ ở mỗi khung hình → tụt khung.
-      Bản này chỉ dùng translate3d + opacity (chạy hoàn toàn trên compositor).
-   2. KHÔNG chờ animation rời trang xong mới điều hướng: chỉ đợi ~2 khung hình
-      (~33 ms) để animation kịp hiện ra, sau đó đi ngay → bấm là thấy phản hồi.
-   3. Thời lượng ngắn (vào 300 ms, ra 140 ms), không hiệu ứng nào chạy dài
-      hơn 340 ms; will-change chỉ bật trong lúc chuyển (class tự gỡ sau đó).
-   4. Trang mới KHÔNG bắt đầu từ opacity 0: nội dung hiện ra ngay ở 62% rồi
-      rõ dần. Nếu bắt đầu từ 0, trình duyệt coi như trang còn "trống" — đo được
-      First Contentful Paint bị đẩy từ 83 ms lên 286 ms, tức là người dùng thấy
-      màn hình trễ hơn hẳn.
-   ========================================================================== */
 /* --------------------------------------------------------------------------
    1) RỜI TRANG (~140 ms) — nội dung trượt nhẹ theo chiều sắp đi rồi mờ đi
    -------------------------------------------------------------------------- */
@@ -23,12 +7,6 @@ html.unia-leaving main.container {
 }
 html.unia-leaving.unia-dir-prev main.container {
   animation-name: uniaSlideOutDown;
-}
-html.unia-leaving .navbar {
-  animation: uniaBarOutUp 140ms ease-in both;
-}
-html.unia-leaving .bottom-nav {
-  animation: uniaBarOutDown 140ms ease-in both;
 }
 html.unia-leaving .chat-fab,
 html.unia-leaving .scroll-jump-controls {
@@ -41,14 +19,6 @@ html.unia-leaving .scroll-jump-controls {
 @keyframes uniaSlideOutDown {
   from { opacity: 1; transform: none; }
   to   { opacity: .45; transform: translate3d(0, 28px, 0); }
-}
-@keyframes uniaBarOutUp {
-  from { opacity: 1; transform: none; }
-  to   { opacity: 0; transform: translate3d(0, -14px, 0); }
-}
-@keyframes uniaBarOutDown {
-  from { opacity: 1; transform: none; }
-  to   { opacity: 0; transform: translate3d(0, 14px, 0); }
 }
 @keyframes uniaSoftOut {
   from { opacity: 1; transform: none; }
@@ -65,14 +35,6 @@ html.unia-enter main.container {
 html.unia-enter.unia-dir-prev main.container {
   animation-name: uniaSlideInDown;
 }
-html.unia-enter .navbar {
-  animation: uniaBarInDown 300ms cubic-bezier(.2, .7, .2, 1) both;
-  will-change: transform, opacity;
-}
-html.unia-enter .bottom-nav {
-  animation: uniaBarInUp 300ms cubic-bezier(.2, .7, .2, 1) both;
-  will-change: transform, opacity;
-}
 html.unia-enter .chat-fab,
 html.unia-enter .scroll-jump-controls {
   animation: uniaSoftIn 320ms cubic-bezier(.2, .7, .2, 1) both;
@@ -83,14 +45,6 @@ html.unia-enter .scroll-jump-controls {
 }
 @keyframes uniaSlideInDown {
   from { opacity: .62; transform: translate3d(0, -20px, 0); }
-  to   { opacity: 1; transform: none; }
-}
-@keyframes uniaBarInDown {
-  from { opacity: .55; transform: translate3d(0, -12px, 0); }
-  to   { opacity: 1; transform: none; }
-}
-@keyframes uniaBarInUp {
-  from { opacity: .55; transform: translate3d(0, 12px, 0); }
   to   { opacity: 1; transform: none; }
 }
 @keyframes uniaSoftIn {
@@ -140,13 +94,9 @@ html.unia-enter .scroll-jump-controls {
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   html.unia-leaving main.container,
-  html.unia-leaving .navbar,
-  html.unia-leaving .bottom-nav,
   html.unia-leaving .chat-fab,
   html.unia-leaving .scroll-jump-controls,
   html.unia-enter main.container,
-  html.unia-enter .navbar,
-  html.unia-enter .bottom-nav,
   html.unia-enter .chat-fab,
   html.unia-enter .scroll-jump-controls,
   .tab-panel.unia-panel-next,
@@ -159,3 +109,20 @@ html.unia-enter .scroll-jump-controls {
     will-change: auto;
   }
 }
+
+/* --------------------------------------------------------------------------
+   6) Giữ nav đứng yên khi chuyển trang (View Transitions giữa các trang)
+   Chỉ phần nội dung mờ chuyển; trình duyệt chưa hỗ trợ sẽ bỏ qua khối này.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+.navbar     { view-transition-name: unia-navbar; }
+.bottom-nav { view-transition-name: unia-bottomnav; }
+
+::view-transition-group(*) { animation-duration: 180ms; }
+
+::view-transition-old(unia-navbar),
+::view-transition-old(unia-bottomnav) { display: none; }
+::view-transition-new(unia-navbar),
+::view-transition-new(unia-bottomnav) { animation: none; }
