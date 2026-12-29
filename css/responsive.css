@@ -1,6 +1,5 @@
 /* ==========================================================
-   UniSpace — Responsive & Mobile-First Refinements
-   Dùng @media chuẩn để hoạt động đồng nhất trên mọi thiết bị
+      Dùng @media chuẩn để hoạt động đồng nhất trên mọi thiết bị
    ========================================================== */
 /* ---------- LAPTOP (<= 1220px) ---------- */
 @media (max-width: 1220px) {
@@ -342,4 +341,19 @@
 /* Khối lịch trình trong Welcome cao hơn ở màn hình hẹp. */
 @media (max-width: 640px) {
   .welcome-schedule { min-height: 176px; }
+}
+/* Tab trang Chi tiêu trên điện thoại: lưới 3 x 2, thấy đủ 6 mục, không cần kéo */
+@media (max-width: 640px) {
+  #expenseTabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+  }
+  #expenseTabs .tab-btn {
+    min-height: 44px;
+    padding: 8px 6px;
+    white-space: normal;
+    line-height: 1.25;
+    border-radius: 12px;
+  }
 }
