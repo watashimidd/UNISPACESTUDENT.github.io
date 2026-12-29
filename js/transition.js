@@ -1,13 +1,4 @@
-/* ==========================================================================
-   UniANI(2) — Điều hướng TRƯỢT DỌC, tối ưu độ mượt (transition.js)
-   --------------------------------------------------------------------------
-   - Bấm lại đúng danh mục/trang đang mở: KHÔNG tải lại trang (hết "nháy").
-   - Chuyển sang trang khác: nội dung trượt dọc ra/vào, điều hướng diễn ra
-     NGAY (chỉ đợi 2 khung hình) nên bấm là thấy phản hồi, không bị "lag".
-   - Chuyển tab trong trang: panel trượt ngang theo thứ tự danh mục.
-   - Bấm lại tab đang mở: chỉ rung nhẹ, không render lại (biểu đồ không chớp).
-   Tôn trọng prefers-reduced-motion.
-   ========================================================================== */
+
 (function () {
   'use strict';
   var NAV_KEY = 'unia_nav_pending';   // cờ bàn giao giữa hai trang
@@ -61,7 +52,8 @@
   }
   /* --------------------------------------------------- điều hướng sang trang */
   function navigateTo(href) {
-    if (reduceMotion()) {
+    // Trình duyệt có View Transitions giữa các trang: CSS tự lo, không cần class
+    if (reduceMotion() || 'onpagereveal' in window) {
       window.location.assign(href);
       return;
     }
